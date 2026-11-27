@@ -1,0 +1,393 @@
+.error-wrapper {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 20px 0;
+}
+
+/* Box 1: 404 với phi thuyền */
+
+.error-visual {
+  position: relative;
+  margin-bottom: 35px;
+  text-align: center;
+  width: 100%;
+}
+
+.error-code-bg {
+  font-size: 18em;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 0.85;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+.spaceship {
+  position: absolute;
+  top: -110px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 260px;
+  height: auto;
+}
+
+/* Box 2: Content - Title và Text */
+
+.error-content {
+  text-align: center;
+}
+
+.error-title {
+  font-size: 2.2em;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.error-text {
+  font-size: 1em;
+  color: #888888;
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Box 3: Search Form */
+.search-box-404 {
+  width: 100%;
+  max-width: 500px; /* Giới hạn chiều rộng */
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.search-box-404 input {
+  width: 100%;
+  padding: 12px 45px 12px 18px;
+  border-radius: 25px;
+  font-size: 16px;
+  border: 1px solid #65646c;
+  background: transparent;
+  color: #fff;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.search-box-404 input::placeholder {
+  color: #999;
+}
+
+.search-box-404 i {
+  position: absolute;
+  right: 15px; /* luôn nằm trong input */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #ccc;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box-404 i:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-box-404 {
+    max-width: 90%;
+  }
+
+  .search-box-404 input {
+    font-size: 14px;
+  }
+
+  .search-box-404 i {
+    right: 12px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-box-404 {
+    max-width: 95%;
+  }
+
+  .search-box-404 input {
+    font-size: 13px;
+    padding: 10px 40px 10px 14px;
+  }
+
+  .search-box-404 i {
+    right: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Box 4: Navigation Buttons */
+
+.nav-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 28px 0;
+}
+
+.nav-button {
+  display: inline-block;
+  padding: 11px 28px;
+  background: transparent;
+  color: #0ea5e9;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border: 1px solid #0ea5e9;
+}
+
+.nav-button:hover {
+  background: #0ea5e9;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+/* Box 5: Home Button */
+
+.home-button {
+  display: inline-block;
+  padding: 13px 42px;
+  background: #ffffff;
+  color: #000000;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  border: 2px solid #ffffff;
+}
+
+.home-button:hover {
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* 4K (3840 × 2160) */
+
+@media (min-width: 2560px) {
+  .error-wrapper {
+    max-width: 100%;
+    gap: 60px;
+  }
+  .error-visual {
+    margin-bottom: 50px;
+  }
+  .error-code-bg {
+    font-size: 60em;
+  }
+  .spaceship {
+    width: 1100px;
+    top: -450px;
+  }
+  .error-content {
+    margin-bottom: 40px;
+  }
+  .error-title {
+    font-size: 4.5em;
+    margin-bottom: 28px;
+  }
+  .error-text {
+    font-size: 1.8em;
+    max-width: 800px;
+    line-height: 1.7;
+  }
+  .nav-buttons {
+    margin-bottom: 32px;
+    gap: 25px;
+  }
+  .nav-button {
+    padding: 18px 50px;
+    border-radius: 40px;
+    border-width: 2px;
+  }
+  .home-button {
+    padding: 22px 70px;
+    font-size: 14px;
+    border-radius: 40px;
+    border-width: 3px;
+  }
+}
+
+/* 2K (2560x1650) */
+
+@media (min-width: 1920px) and (max-width: 2559px) {
+  .error-wrapper {
+    max-width: 100%;
+  }
+  .error-visual {
+    margin-bottom: 45px;
+  }
+  .error-code-bg {
+    font-size: 24em;
+  }
+  .spaceship {
+    width: 440px;
+    top: -185px;
+  }
+  .error-content {
+    margin-bottom: 35px;
+  }
+  .error-title {
+    font-size: 3.8em;
+    margin-bottom: 24px;
+  }
+  .error-text {
+    font-size: 1.5em;
+    max-width: 700px;
+    line-height: 1.7;
+  }
+  .nav-buttons {
+    margin-bottom: 28px;
+    gap: 22px;
+  }
+  .nav-button {
+    padding: 16px 45px;
+    font-size: 1.3em;x
+    border-radius: 38px;
+    border-width: 2px;
+  }
+  .home-button {
+    padding: 20px 62px;
+    font-size: 14px;
+    border-radius: 38px;
+    border-width: 3px;
+  }
+}
+
+/* Desktop (1024px - 1919px) */
+
+@media (min-width: 1024px) and (max-width: 1919px) {
+  .spaceship {
+    width: 300px;
+    top: -100px;
+  }
+}
+
+/* iPad Pro (1024x1366) */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .error-wrapper {
+    max-width: 100%;
+  }
+  .error-code-bg {
+    font-size: 12em;
+  }
+  .spaceship {
+    width: 230px;
+    top: -95px;
+  }
+  .error-visual {
+    margin-bottom: 30px;
+  }
+  .error-title {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  .error-text {
+    font-size: 0.98em;
+  }
+  .error-content {
+    margin-bottom: 22px;
+  }
+  .nav-buttons {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .nav-button {
+    padding: 10px 25px;
+  }
+  .home-button {
+    padding: 12px 38px;
+    font-size: 14px;
+  }
+}
+
+/* iPhone 12 Pro (390x844) */
+
+@media (max-width: 767px) {
+  body {
+    padding: 15px;
+  }
+  .error-wrapper {
+    max-width: 100%;
+  }
+  .error-code-bg {
+    font-size: 8em;
+  }
+  .spaceship {
+    width: 180px;
+    top: -100px;
+  }
+  .error-visual {
+    margin-bottom: 20px;
+  }
+  .error-title {
+    font-size: 1.6em;
+    margin-bottom: 8px;
+  }
+  .error-text {
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  .error-content {
+    margin-bottom: 18px;
+  }
+  .nav-buttons {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .nav-button {
+    padding: 9px 20px;
+  }
+  .home-button {
+    padding: 11px 32px;
+    font-size: 14px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+  .error-code-bg {
+    font-size: 6.5em;
+  }
+  .spaceship {
+    width: 150px;
+    top: -60px;
+  }
+  .error-title {
+    font-size: 1.4em;
+  }
+  .error-text {
+    font-size: 0.85em;
+  }
+  .nav-button {
+    padding: 8px 18px;
+  }
+  .home-button {
+    padding: 10px 28px;
+    font-size: 14px;
+  }
+}
