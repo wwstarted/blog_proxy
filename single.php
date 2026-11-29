@@ -55,8 +55,8 @@ if ($current_category && $current_category->parent != 0) {
                             <?php endif; ?>
 
                             <?php if (has_post_thumbnail()): ?>
-                                <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'large'); ?>"
-                                    alt="<?php the_title(); ?>"
+                                <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'large')); ?>"
+                                    alt="<?php the_title_attribute(); ?>"
                                     class="featured-image">
                             <?php endif; ?>
 
@@ -213,12 +213,12 @@ if ($current_category && $current_category->parent != 0) {
                         ?>
                                     <div class="related-post-card" onclick="window.location.href='<?php the_permalink(); ?>'">
                                         <?php if (has_post_thumbnail()): ?>
-                                            <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'post-card'); ?>"
-                                                alt="<?php the_title(); ?>"
+                                            <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'post-card')); ?>"
+                                                alt="<?php the_title_attribute(); ?>"
                                                 class="related-post-image">
                                         <?php else: ?>
-                                            <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
-                                                alt="<?php the_title(); ?>"
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
+                                                alt="<?php the_title_attribute(); ?>"
                                                 class="related-post-image">
                                         <?php endif; ?>
                                         <div class="related-post-content">

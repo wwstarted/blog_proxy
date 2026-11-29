@@ -16,6 +16,10 @@ $parent_category = $cat_info['parent'];
                 <!-- Breadcrumb -->
                 <?php if (function_exists("rank_math_the_breadcrumbs")) rank_math_the_breadcrumbs(); ?>
 
+                <?php if ($current_category instanceof WP_Term) : ?>
+                    <h1 class="screen-reader-text"><?php echo esc_html($current_category->name); ?></h1>
+                <?php endif; ?>
+
                 <!-- Featured Section with Slider -->
                 <section class="featured-section">
                     <h2 class="section-title"><?php pll_e('Nổi bật nhất'); ?></h2>
@@ -36,11 +40,11 @@ $parent_category = $cat_info['parent'];
                                     <article class="featured-slide">
                                         <div class="featured-slide-image">
                                             <?php if (has_post_thumbnail($post->ID)): ?>
-                                                <img src="<?php echo get_the_post_thumbnail_url($post->ID, 'featured-large'); ?>"
-                                                    alt="<?php echo get_the_title($post->ID); ?>">
+                                                <img src="<?php echo esc_url(get_the_post_thumbnail_url($post->ID, 'featured-large')); ?>"
+                                                    alt="<?php echo esc_attr(get_the_title($post->ID)); ?>">
                                             <?php else: ?>
-                                                <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
-                                                    alt="<?php echo get_the_title($post->ID); ?>">
+                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
+                                                    alt="<?php echo esc_attr(get_the_title($post->ID)); ?>">
                                             <?php endif; ?>
                                         </div>
                                         <div class="featured-slide-content">
@@ -49,9 +53,11 @@ $parent_category = $cat_info['parent'];
                                                     <?php echo esc_html($category_name); ?>
                                                 </a>
                                             </div>
-                                            <a href="<?php echo get_permalink($post->ID); ?>" class="featured-slide-title">
-                                                <?php echo get_the_title($post->ID); ?>
-                                            </a>
+                                            <h3 class="featured-title-heading">
+                                                <a href="<?php echo get_permalink($post->ID); ?>" class="featured-slide-title">
+                                                    <?php echo get_the_title($post->ID); ?>
+                                                </a>
+                                            </h3>
                                             <p class="featured-slide-description">
                                                 <?php echo wp_trim_words(get_the_excerpt($post->ID), 30); ?>
                                             </p>
@@ -112,10 +118,10 @@ $parent_category = $cat_info['parent'];
                                     <div class="post-card-image">
                                         <a href="<?php the_permalink(); ?>">
                                             <?php if (has_post_thumbnail()): ?>
-                                                <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'post-card'); ?>"
+                                                <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'post-card')); ?>"
                                                     alt="<?php the_title_attribute(); ?>" loading="lazy">
                                             <?php else: ?>
-                                                <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
+                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
                                                     alt="<?php the_title_attribute(); ?>" loading="lazy">
                                             <?php endif; ?>
                                         </a>

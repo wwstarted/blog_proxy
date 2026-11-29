@@ -92,13 +92,13 @@ $author_linkedin = get_the_author_meta('linkedin', $author_id);
                             <a href="<?php the_permalink(); ?>" class="author-post-link">
                                 <?php if (has_post_thumbnail()): ?>
                                     <div class="author-post-thumbnail">
-                                        <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'medium'); ?>"
-                                            alt="<?php the_title(); ?>">
+                                        <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'medium')); ?>"
+                                            alt="<?php the_title_attribute(); ?>">
                                     </div>
                                 <?php else: ?>
                                     <div class="author-post-thumbnail author-post-thumbnail-placeholder">
-                                        <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
-                                            alt="<?php the_title(); ?>">
+                                        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
+                                            alt="<?php the_title_attribute(); ?>">
                                     </div>
                                 <?php endif; ?>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html <?php language_attributes(); ?>>
 
 <head>
     <meta charset="UTF-8" />
@@ -46,7 +46,7 @@
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('PROXY DÂN CƯ'); ?></div>
                                                 <div class="menu-items">
-                                                    <a href="<?php pll_e('url-product-header-one-lang'); ?>" class="menu-item-header" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-product-header-one-lang'); ?>" class="menu-item-header" rel="nofollow">
                                                         <div class="menu-icon ip-icon">
                                                             <img src="https://9proxy.com/images/icons/residential-proxy-gb/basic-traffic-ip.svg" alt="IP Icon">
                                                         </div>
@@ -58,7 +58,7 @@
                                                             <p><?php pll_e('Phủ sóng 90+ khu vực với hơn 20 triệu IP dân cư thật - hỗ trợ định vị chính xác và kết nối ổn định toàn cầu.'); ?></p>
                                                         </div>
                                                     </a>
-                                                    <a href="<?php pll_e('url-product-header-two-lang'); ?>" class="menu-item-header" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-product-header-two-lang'); ?>" class="menu-item-header" rel="nofollow">
                                                         <div class="menu-icon gb-icon">
                                                             <img src="https://9proxy.com/images/icons/residential-proxy-gb/basic-traffic.svg" alt="GB Icon">
                                                         </div>
@@ -75,7 +75,7 @@
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('CÁC CÔNG CỤ MIỄN PHÍ'); ?></div>
                                                 <div class="menu-items">
-                                                    <a href="<?php pll_e('url-product-header-three-lang'); ?>" class="menu-item-header" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-product-header-three-lang'); ?>" class="menu-item-header" rel="nofollow">
                                                         <div class="menu-icon">
                                                             <img src="https://9proxy.com/images/common/fingerprinting.png" alt="Fingerprint Icon">
                                                         </div>
@@ -84,7 +84,7 @@
                                                             <p><?php pll_e('Kiểm tra dấu vân tay kỹ thuật số của bạn bằng công cụ kiểm tra từ 9Proxy - hiểu rõ cách trình duyệt của bạn được nhận diện, bảo vệ quyền riêng tư và tránh bị theo dõi trực tuyến.'); ?></p>
                                                         </div>
                                                     </a>
-                                                    <a href="<?php pll_e('url-product-header-four-lang'); ?>" class="menu-item-header" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-product-header-four-lang'); ?>" class="menu-item-header" rel="nofollow">
                                                         <div class="menu-icon">
                                                             <img src="https://9proxy.com/images/common/web-proxy.png" alt="Web Proxy Icon">
                                                         </div>
@@ -114,7 +114,7 @@
                                             <!-- Box 1: IP-Based (Top Left) -->
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('THANH TOÁN THEO IP'); ?></div>
-                                                <a href="<?php pll_e('url-ban-gia-one-header'); ?>" class="pricing-card" rel="nofollow">
+                                                <a href="<?php echo proxy_get_header_destination('url-ban-gia-one-header'); ?>" class="pricing-card" rel="nofollow">
                                                     <div class="pricing-info">
                                                         <div class="pricing-icon ip-icon">
                                                             <img src="https://9proxy.com/images/icons/residential-proxy-gb/basic-traffic-ip.svg" alt="IP Icon">
@@ -138,7 +138,7 @@
                                             <!-- Box 2: GB-Based (Top Right) -->
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('THANH TOÁN THEO GB'); ?></div>
-                                                <a href="<?php pll_e('url-ban-gia-two-header'); ?>" class="pricing-card" rel="nofollow">
+                                                <a href="<?php echo proxy_get_header_destination('url-ban-gia-two-header'); ?>" class="pricing-card" rel="nofollow">
                                                     <div class="pricing-info">
                                                         <div class="pricing-icon gb-icon">
                                                             <img src="https://9proxy.com/images/icons/residential-proxy-gb/basic-traffic.svg" alt="GB Icon">
@@ -162,7 +162,7 @@
                                             <!-- Box 3: Bundle (Bottom Left) -->
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('GÓI COMBO'); ?></div>
-                                                <a href="<?php pll_e('url-ban-gia-three-header'); ?>" class="pricing-card" rel="nofollow">
+                                                <a href="<?php echo proxy_get_header_destination('url-ban-gia-three-header'); ?>" class="pricing-card" rel="nofollow">
                                                     <div class="pricing-info">
                                                         <div class="pricing-icon bundle-icon">
                                                             <i class="fa-solid fa-box"></i>
@@ -186,7 +186,7 @@
                                             <!-- Box 4: Datacenter (Bottom Right) -->
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('THANH TOÁN THEO GB'); ?></div>
-                                                <a href="<?php pll_e('url-ban-gia-four-header'); ?>" class="pricing-card coming-soon" rel="nofollow">
+                                                <a href="<?php echo proxy_get_header_destination('url-ban-gia-four-header'); ?>" class="pricing-card coming-soon" rel="nofollow">
                                                     <div class="pricing-info">
                                                         <div class="pricing-icon datacenter-icon">
                                                             <i class="fa-solid fa-server"></i>
@@ -217,27 +217,27 @@
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('HƯỚNG DẪN SỬ DỤNG NHANH'); ?></div>
                                                 <div class="menu-items vertical">
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-1'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-1'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-rocket"></i>
                                                         <span><?php pll_e('Bắt đầu'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-2'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-2'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-book"></i>
                                                         <span><?php pll_e('Hướng dẫn người dùng'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-3'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-3'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-code"></i>
                                                         <span><?php pll_e('Tài liệu API'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-4'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-4'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-puzzle-piece"></i>
                                                         <span><?php pll_e('Tích hợp'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-5'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-5'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-credit-card"></i>
                                                         <span><?php pll_e('Quản lý thanh toán'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-huong-dan-su-dung-6'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-6'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-wrench"></i>
                                                         <span><?php pll_e('Xử lý sự cố'); ?></span>
                                                     </a>
@@ -246,19 +246,19 @@
                                             <div class="menu-section">
                                                 <div class="menu-section-title"><?php pll_e('TÀI LIỆU & HỖ TRỢ'); ?></div>
                                                 <div class="menu-items vertical">
-                                                    <a href="<?php pll_e('url-tai-lieu-ho-tro-1'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-1'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-circle-question"></i>
                                                         <span><?php pll_e('Câu hỏi thường gặp'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-tai-lieu-ho-tro-2'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-2'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-code-branch"></i>
                                                         <span><?php pll_e('Lịch sử cập nhập'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-tai-lieu-ho-tro-3'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-3'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-headset"></i>
                                                         <span><?php pll_e('Liên hệ'); ?></span>
                                                     </a>
-                                                    <a href="<?php pll_e('url-tai-lieu-ho-tro-4'); ?>" class="menu-item-simple" rel="nofollow">
+                                                    <a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-4'); ?>" class="menu-item-simple" rel="nofollow">
                                                         <i class="fa-solid fa-handshake"></i>
                                                         <span><?php pll_e('Đối tác'); ?></span>
                                                     </a>
@@ -277,7 +277,7 @@
                                     <div class="mega-menu solutions-menu">
                                         <div class="mega-menu-content">
 
-                                            <a href="<?php pll_e('url-giai-phap-1'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-1'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-tag"></i>
                                                 </div>
@@ -287,7 +287,7 @@
                                                 </div>
                                             </a>
 
-                                            <a href="<?php pll_e('url-giai-phap-2'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-2'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-chart-line"></i>
                                                 </div>
@@ -297,7 +297,7 @@
                                                 </div>
                                             </a>
 
-                                            <a href="<?php pll_e('url-giai-phap-3'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-3'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-bullhorn"></i>
                                                 </div>
@@ -307,7 +307,7 @@
                                                 </div>
                                             </a>
 
-                                            <a href="<?php pll_e('url-giai-phap-4'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-4'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-database"></i>
                                                 </div>
@@ -317,7 +317,7 @@
                                                 </div>
                                             </a>
 
-                                            <a href="<?php pll_e('url-giai-phap-5'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-5'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-tv"></i>
                                                 </div>
@@ -327,7 +327,7 @@
                                                 </div>
                                             </a>
 
-                                            <a href="<?php pll_e('url-giai-phap-6'); ?>" class="solution-card" rel="nofollow">
+                                            <a href="<?php echo proxy_get_header_destination('url-giai-phap-6'); ?>" class="solution-card" rel="nofollow">
                                                 <div class="solution-icon">
                                                     <i class="fa-solid fa-chart-pie"></i>
                                                 </div>
@@ -568,11 +568,11 @@
                         </button>
                         <ul class="mobile-submenu">
                             <div class="menu-section-title"><?php pll_e('PROXY DÂN CƯ'); ?></div>
-                            <li><a href="<?php pll_e('url-product-header-one-lang'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - IP') ?></a></li>
-                            <li><a href="<?php pll_e('url-product-header-two-lang'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - GB') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-product-header-one-lang'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - IP') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-product-header-two-lang'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - GB') ?></a></li>
                             <div class="menu-section-title"><?php pll_e('CÁC CÔNG CỤ MIỄN PHÍ'); ?></div>
-                            <li><a href="<?php pll_e('url-product-header-three-lang'); ?>" rel="nofollow"><?php pll_e('Kiểm tra nhận diện trình duyệt') ?></a></li>
-                            <li><a href="<?php pll_e('url-product-header-four-lang'); ?>" rel="nofollow"><?php pll_e('Web proxy') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-product-header-three-lang'); ?>" rel="nofollow"><?php pll_e('Kiểm tra nhận diện trình duyệt') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-product-header-four-lang'); ?>" rel="nofollow"><?php pll_e('Web proxy') ?></a></li>
                         </ul>
                     </li>
 
@@ -582,10 +582,10 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <ul class="mobile-submenu">
-                            <li><a href="<?php pll_e('url-ban-gia-one-header'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - IP') ?></a></li>
-                            <li><a href="<?php pll_e('url-ban-gia-two-header'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - GB') ?></a></li>
-                            <li><a href="<?php pll_e('url-ban-gia-three-header'); ?>" rel="nofollow"><?php pll_e('Gói IP + BG') ?></a></li>
-                            <li><a href="<?php pll_e('url-ban-gia-four-header'); ?>" rel="nofollow"><?php pll_e('Datacenter Proxies') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-ban-gia-one-header'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - IP') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-ban-gia-two-header'); ?>" rel="nofollow"><?php pll_e('Proxy dân cư - GB') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-ban-gia-three-header'); ?>" rel="nofollow"><?php pll_e('Gói IP + BG') ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-ban-gia-four-header'); ?>" rel="nofollow"><?php pll_e('Datacenter Proxies') ?></a></li>
                         </ul>
                     </li>
 
@@ -596,19 +596,19 @@
                         </button>
                         <ul class="mobile-submenu">
                             <div class="menu-section-title"><?php pll_e('HƯỚNG DẪN SỬ DỤNG NHANH'); ?></div>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-1'); ?>" rel="nofollow"><?php pll_e('Bắt đầu'); ?></a></li>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-2'); ?>" rel="nofollow"><?php pll_e('Hướng dẫn người dùng'); ?></a></li>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-3'); ?>" rel="nofollow"><?php pll_e('Tài liệu API'); ?></a></li>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-4'); ?>" rel="nofollow"><?php pll_e('Tích hợp'); ?></a></li>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-5'); ?>" rel="nofollow"><?php pll_e('Quản lý thanh toán'); ?></a></li>
-                            <li><a href="<?php pll_e('url-huong-dan-su-dung-6'); ?>" rel="nofollow"><?php pll_e('Xử lý sự cố'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-1'); ?>" rel="nofollow"><?php pll_e('Bắt đầu'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-2'); ?>" rel="nofollow"><?php pll_e('Hướng dẫn người dùng'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-3'); ?>" rel="nofollow"><?php pll_e('Tài liệu API'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-4'); ?>" rel="nofollow"><?php pll_e('Tích hợp'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-5'); ?>" rel="nofollow"><?php pll_e('Quản lý thanh toán'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-huong-dan-su-dung-6'); ?>" rel="nofollow"><?php pll_e('Xử lý sự cố'); ?></a></li>
                         </ul>
                         <ul class="mobile-submenu">
                             <div class="menu-section-title"><?php pll_e('TÀI LIỆU & HỖ TRỢ'); ?></div>
-                            <li><a href="<?php pll_e('url-tai-lieu-ho-tro-1'); ?>" rel="nofollow"><?php pll_e('Câu hỏi thường gặp'); ?></a></li>
-                            <li><a href="<?php pll_e('url-tai-lieu-ho-tro-2'); ?>" rel="nofollow"><?php pll_e('Lịch sử cập nhập'); ?></a></li>
-                            <li><a href="<?php pll_e('url-tai-lieu-ho-tro-3'); ?>" rel="nofollow"><?php pll_e('Liên hệ'); ?></a></li>
-                            <li><a href="<?php pll_e('url-tai-lieu-ho-tro-4'); ?>" rel="nofollow"><?php pll_e('Đối tác'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-1'); ?>" rel="nofollow"><?php pll_e('Câu hỏi thường gặp'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-2'); ?>" rel="nofollow"><?php pll_e('Lịch sử cập nhập'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-3'); ?>" rel="nofollow"><?php pll_e('Liên hệ'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-tai-lieu-ho-tro-4'); ?>" rel="nofollow"><?php pll_e('Đối tác'); ?></a></li>
                         </ul>
                     </li>
 
@@ -618,12 +618,12 @@
                             <i class="fa-solid fa-chevron-down"></i>
                         </button>
                         <ul class="mobile-submenu">
-                            <li><a href="<?php pll_e('url-giai-phap-1'); ?>" rel="nofollow"><?php pll_e('Tổng hợp giá'); ?></a></li>
-                            <li><a href="<?php pll_e('url-giai-phap-2'); ?>" rel="nofollow"><?php pll_e('SERP & SEO'); ?></a></li>
-                            <li><a href="<?php pll_e('url-giai-phap-3'); ?>" rel="nofollow"><?php pll_e('Digital Marketing'); ?></a></li>
-                            <li><a href="<?php pll_e('url-giai-phap-4'); ?>" rel="nofollow"><?php pll_e('Tự động thu thập dữ liêu'); ?></a></li>
-                            <li><a href="<?php pll_e('url-giai-phap-5'); ?>" rel="nofollow"><?php pll_e('AD Tech'); ?></a></li>
-                            <li><a href="<?php pll_e('url-giai-phap-6'); ?>" rel="nofollow"><?php pll_e('Nghiên cứu thị trường'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-1'); ?>" rel="nofollow"><?php pll_e('Tổng hợp giá'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-2'); ?>" rel="nofollow"><?php pll_e('SERP & SEO'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-3'); ?>" rel="nofollow"><?php pll_e('Digital Marketing'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-4'); ?>" rel="nofollow"><?php pll_e('Tự động thu thập dữ liêu'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-5'); ?>" rel="nofollow"><?php pll_e('AD Tech'); ?></a></li>
+                            <li><a href="<?php echo proxy_get_header_destination('url-giai-phap-6'); ?>" rel="nofollow"><?php pll_e('Nghiên cứu thị trường'); ?></a></li>
                         </ul>
                     </li>
 

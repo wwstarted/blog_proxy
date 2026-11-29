@@ -1,6 +1,13 @@
 <?php get_header(); ?>
 
 <main>
+    <h1 class="screen-reader-text">
+        <?php
+        $site_name = wp_strip_all_tags(get_bloginfo('name'));
+        $site_description = wp_strip_all_tags(get_bloginfo('description'));
+        echo esc_html($site_description ? $site_name . ': ' . $site_description : $site_name);
+        ?>
+    </h1>
     <div class="container">
         <div class="main-content">
             <!-- Sidebar Menu - Dynamic từ WP Categories -->
@@ -37,11 +44,11 @@
                                 <div class="featured-main-image">
                                     <a href="<?php echo get_permalink($main_post->ID); ?>">
                                         <?php if (has_post_thumbnail($main_post->ID)): ?>
-                                            <img src="<?php echo get_the_post_thumbnail_url($main_post->ID, 'featured-large'); ?>"
-                                                alt="<?php echo get_the_title($main_post->ID); ?>">
+                                            <img src="<?php echo esc_url(get_the_post_thumbnail_url($main_post->ID, 'featured-large')); ?>"
+                                                alt="<?php echo esc_attr(get_the_title($main_post->ID)); ?>">
                                         <?php else: ?>
-                                            <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
-                                                alt="<?php echo get_the_title($main_post->ID); ?>">
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
+                                                alt="<?php echo esc_attr(get_the_title($main_post->ID)); ?>">
                                         <?php endif; ?>
                                     </a>
                                 </div>
@@ -57,9 +64,11 @@
                                         <?php endif; ?>
                                     </div>
 
-                                    <a href="<?php echo get_permalink($main_post->ID); ?>" class="featured-main-title">
-                                        <?php echo get_the_title($main_post->ID); ?>
-                                    </a>
+                                    <h3 class="featured-title-heading">
+                                        <a href="<?php echo get_permalink($main_post->ID); ?>" class="featured-main-title">
+                                            <?php echo get_the_title($main_post->ID); ?>
+                                        </a>
+                                    </h3>
 
                                     <p class="featured-main-description">
                                         <?php echo wp_trim_words(get_the_excerpt($main_post->ID), 30); ?>
@@ -87,11 +96,11 @@
                                     <article class="featured-item">
                                         <a class="featured-item-image" href="<?php echo get_permalink($item->ID); ?>">
                                             <?php if (has_post_thumbnail($item->ID)): ?>
-                                                <img src="<?php echo get_the_post_thumbnail_url($item->ID, 'featured-small'); ?>"
-                                                    alt="<?php echo get_the_title($item->ID); ?>">
+                                                <img src="<?php echo esc_url(get_the_post_thumbnail_url($item->ID, 'featured-small')); ?>"
+                                                    alt="<?php echo esc_attr(get_the_title($item->ID)); ?>">
                                             <?php else: ?>
-                                                <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
-                                                    alt="<?php echo get_the_title($item->ID); ?>">
+                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
+                                                    alt="<?php echo esc_attr(get_the_title($item->ID)); ?>">
                                             <?php endif; ?>
                                         </a>
 
@@ -106,9 +115,11 @@
                                                 <?php endif; ?>
                                             </div>
 
-                                            <a href="<?php echo get_permalink($item->ID); ?>" class="featured-item-title">
-                                                <?php echo get_the_title($item->ID); ?>
-                                            </a>
+                                            <h3 class="featured-title-heading">
+                                                <a href="<?php echo get_permalink($item->ID); ?>" class="featured-item-title">
+                                                    <?php echo get_the_title($item->ID); ?>
+                                                </a>
+                                            </h3>
 
                                             <div class="article-meta">
                                                 <div class="date">
@@ -186,10 +197,10 @@
                                 <article class="post-card">
                                     <a class="post-card-image" href="<?php the_permalink(); ?>">
                                         <?php if (has_post_thumbnail()): ?>
-                                            <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'post-card'); ?>"
+                                            <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'post-card')); ?>"
                                                 alt="<?php the_title_attribute(); ?>" loading="lazy">
                                         <?php else: ?>
-                                            <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
+                                            <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
                                                 alt="<?php the_title_attribute(); ?>" loading="lazy">
                                         <?php endif; ?>
                                     </a>

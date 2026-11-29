@@ -15,6 +15,15 @@
                     <span class="current"><?php pll_e('Tìm kiếm:') ?> <?php echo get_search_query(); ?></span>
                 </nav>
 
+                <?php
+                $search_heading_prefix = function_exists('pll__')
+                    ? pll__('Tìm kiếm:')
+                    : __('Search results for:', 'proxyflow_theme');
+                ?>
+                <h1 class="screen-reader-text">
+                    <?php echo esc_html(trim($search_heading_prefix . ' ' . get_search_query())); ?>
+                </h1>
+
                 <!-- Search Results Section -->
                 <section class="search-results-section">
                     <div class="search-results-list">
@@ -41,10 +50,10 @@
                                     <div class="search-result-image">
                                         <a href="<?php the_permalink(); ?>">
                                             <?php if (has_post_thumbnail()): ?>
-                                                <img src="<?php echo get_the_post_thumbnail_url(get_the_ID(), 'medium'); ?>"
+                                                <img src="<?php echo esc_url(get_the_post_thumbnail_url(get_the_ID(), 'medium')); ?>"
                                                     alt="<?php the_title_attribute(); ?>" loading="lazy">
                                             <?php else: ?>
-                                                <img src="<?php echo get_template_directory_uri(); ?>/images/placeholder.jpg"
+                                                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/placeholder.jpg'); ?>"
                                                     alt="<?php the_title_attribute(); ?>" loading="lazy">
                                             <?php endif; ?>
                                         </a>

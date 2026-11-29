@@ -1,6 +1,6 @@
 <?php get_header(); ?>
 
-<div class="error-wrapper">
+<main class="error-wrapper">
     <!-- Box 1: board -->
     <div class="error-visual">
         <img src="https://9proxy.com/images/not-found/not-found.png" alt="UFO" class="spaceship">
@@ -51,6 +51,6 @@
 
     <!-- Box 5: Home Button -->
     <a href="<?php echo esc_url(home_url('/')) ?>" class="home-button"><?php pll_e('Trở lại trang chủ') ?></a>
-</div>
+</main>
 
 <?php get_footer(); ?>

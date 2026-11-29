@@ -732,16 +732,6 @@ add_action('admin_footer', function () {
 <?php
 });
 
-add_action('wp_head', function () {
-    if (! is_singular()) {
-        return;
-    }
-    $canonical = get_permalink();
-    if ($canonical) {
-        echo '<link rel="canonical" href="' . esc_url($canonical) . "\" />\n";
-    }
-}, 15);
-
 function proxy_auto_inject_captions($content)
 {
     if (is_admin() || empty($content)) {
@@ -1894,6 +1884,155 @@ add_filter('rank_math/frontend/title', function ($title) {
 
     return $title;
 }, 20);
+
+add_filter('rank_math/frontend/canonical', function ($canonical) {
+    if (
+        is_front_page() &&
+        proxy_get_paged() <= 1 &&
+        function_exists('pll_home_url') &&
+        function_exists('pll_current_language')
+    ) {
+        $localized_home = pll_home_url(pll_current_language());
+        if ($localized_home) {
+            return $localized_home;
+        }
+    }
+
+    return $canonical;
+}, 20);
+
+/**
+ * Return a valid destination for the translated URLs used by the header menu.
+ * Untranslated Polylang keys must never be emitted as relative href values.
+ */
+function proxy_get_header_destination($string_key)
+{
+    $fallbacks = array(
+        'url-product-header-one-lang'   => 'https://9proxy.com/residential-proxy-ip',
+        'url-product-header-two-lang'   => 'https://9proxy.com/residential-proxy-gb',
+        'url-product-header-three-lang' => 'https://9proxy.com/tools/browser-fingerprinting-test',
+        'url-product-header-four-lang'  => 'https://9proxy.com/web-proxy',
+        'url-ban-gia-one-header'        => 'https://9proxy.com/residential-proxy-ip',
+        'url-ban-gia-two-header'        => 'https://9proxy.com/residential-proxy-gb',
+        'url-ban-gia-three-header'      => 'https://9proxy.com/pricing',
+        'url-ban-gia-four-header'       => 'https://9proxy.com/pricing',
+        'url-huong-dan-su-dung-1'       => 'https://docs.9proxy.com/getting-started/residential-proxy-by-ips',
+        'url-huong-dan-su-dung-2'       => 'https://docs.9proxy.com/',
+        'url-huong-dan-su-dung-3'       => 'https://docs.9proxy.com/api-references/proxy-api',
+        'url-huong-dan-su-dung-4'       => 'https://docs.9proxy.com/',
+        'url-huong-dan-su-dung-5'       => 'https://docs.9proxy.com/billing-and-payment/cryptocurrency',
+        'url-huong-dan-su-dung-6'       => 'https://docs.9proxy.com/',
+        'url-tai-lieu-ho-tro-1'         => 'https://docs.9proxy.com/',
+        'url-tai-lieu-ho-tro-2'         => 'https://docs.9proxy.com/changelog',
+        'url-tai-lieu-ho-tro-3'         => 'https://9proxy.com/contact-us',
+        'url-tai-lieu-ho-tro-4'         => 'https://9proxy.com/partners',
+        'url-giai-phap-1'               => 'https://9proxy.com/solutions/price-aggregation',
+        'url-giai-phap-2'               => 'https://9proxy.com/solutions/serp-seo',
+        'url-giai-phap-3'               => 'https://9proxy.com/solutions/digital-marketing',
+        'url-giai-phap-4'               => 'https://9proxy.com/solutions/data-scraping',
+        'url-giai-phap-5'               => 'https://9proxy.com/solutions/ad-tech',
+        'url-giai-phap-6'               => 'https://9proxy.com/solutions/market-research',
+    );
+
+    $destination = function_exists('pll__') ? trim((string) pll__($string_key)) : '';
+    if ($destination === '' || $destination === $string_key) {
+        $destination = isset($fallbacks[$string_key]) ? $fallbacks[$string_key] : home_url('/');
+    } elseif (!preg_match('~^https?://~i', $destination)) {
+        $destination = home_url('/' . ltrim($destination, '/'));
+    }
+
+    return esc_url($destination);
+}
+
+/**
+ * Provide Article structured data for posts when neither SEO plugin supplies it.
+ * The schema plugin may disable Rank Math output site-wide, so emit only the
+ * missing BlogPosting entity and leave its Organization schema untouched.
+ */
+add_action('wp_head', 'proxy_output_blogposting_schema', 20);
+function proxy_output_blogposting_schema()
+{
+    if (!is_singular('post') || post_password_required()) {
+        return;
+    }
+
+    $post_id = get_queried_object_id();
+    $post = get_post($post_id);
+    if (!$post instanceof WP_Post) {
+        return;
+    }
+
+    // Respect any explicit Rank Math schema attached to the post.
+    $rank_math_schemas = get_post_meta($post_id, 'rank_math_schema', true);
+    if (!empty($rank_math_schemas) || metadata_exists('post', $post_id, 'rank_math_rich_snippet')) {
+        return;
+    }
+
+    // Respect a BlogPosting/Article schema configured in Schema & Structured Data.
+    if (function_exists('saswp_get_all_schema_posts')) {
+        $saswp_schemas = saswp_get_all_schema_posts();
+        foreach ((array) $saswp_schemas as $saswp_schema) {
+            $schema_type = isset($saswp_schema['schema_type']) ? strtolower((string) $saswp_schema['schema_type']) : '';
+            if (in_array($schema_type, array('article', 'blogposting', 'newsarticle'), true)) {
+                return;
+            }
+        }
+    }
+
+    $canonical = get_permalink($post_id);
+    $title = trim(wp_strip_all_tags(get_the_title($post_id)));
+    if (!$canonical || $title === '') {
+        return;
+    }
+
+    $description = get_post_meta($post_id, 'post_description', true);
+    if (!$description) {
+        $description = get_the_excerpt($post_id);
+    }
+    $description = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags($description)));
+
+    $author_id = (int) $post->post_author;
+    $author = array(
+        '@type' => 'Person',
+        'name'  => trim(wp_strip_all_tags(get_the_author_meta('display_name', $author_id))),
+        'url'   => esc_url_raw(get_author_posts_url($author_id)),
+    );
+
+    $schema = array(
+        '@context'        => 'https://schema.org',
+        '@type'           => 'BlogPosting',
+        '@id'             => $canonical . '#blogposting',
+        'headline'        => $title,
+        'url'             => $canonical,
+        'datePublished'   => get_post_time('c', false, $post_id),
+        'dateModified'    => get_post_modified_time('c', false, $post_id),
+        'author'          => $author,
+        'publisher'       => array(
+            '@type' => 'Organization',
+            // Use the stored value so entities are not pre-escaped in JSON-LD.
+            'name'  => trim(wp_strip_all_tags(html_entity_decode((string) get_option('blogname'), ENT_QUOTES | ENT_HTML5, get_bloginfo('charset') ?: 'UTF-8'))),
+            'url'   => home_url('/'),
+        ),
+        'mainEntityOfPage' => array(
+            '@type' => 'WebPage',
+            '@id'   => $canonical,
+        ),
+    );
+
+    if ($description !== '') {
+        $schema['description'] = $description;
+    }
+
+    $thumbnail_id = get_post_thumbnail_id($post_id);
+    $image_url = $thumbnail_id ? wp_get_attachment_image_url($thumbnail_id, 'full') : false;
+    if ($image_url) {
+        $schema['image'] = array(esc_url_raw($image_url));
+    }
+
+    echo '<script type="application/ld+json" class="theme-blogposting-schema">' .
+        wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) .
+        '</script>' . "\n";
+}
 
 /**
  * ============================================================================
